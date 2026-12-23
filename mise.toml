@@ -1,0 +1,4 @@
+[tasks.view]
+usage = 'arg "<image>"'
+run_windows = 'start "" "%usage_image%"'
+run = 'if [ "$(uname)" = Darwin ]; then open "$usage_image"; else xdg-open "$usage_image"; fi'
