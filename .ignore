@@ -1,0 +1,3 @@
+# Search only: include folders that Git ignores
+!/threads/*
+!/src/
