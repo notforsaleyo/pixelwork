@@ -54,6 +54,7 @@ Ask before switching tools if doing so would change the core visual effect or ho
 - Create `README.md` first in a new thread. Re-read it on every visit to an existing thread, including any edits by the user.
 - Keep all working files and references inside the thread. Do not create external thread indexes or references. Copy in any material needed from another thread or from `legacy/`.
 - Modify `src/` only on request. First save the original in the thread's `ref/` directory.
+- If `mise run backup` is available on this device, suggest it briefly when the user approves a draft or result, before a large rewrite or cleanup of thread files, and when wrapping up a thread session with changes. Do not run it unless the user agrees. Do not repeat a declined suggestion until the next such point.
 
 | Path | What to keep |
 | --- | --- |
