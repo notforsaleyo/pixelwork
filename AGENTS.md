@@ -18,6 +18,6 @@ docs/      Documentation.
   For direct pixel work, consider pxl first for characters, core for lighting-driven backgrounds, and bolt for physical motion.
 - Do not create a thread for a simple image generation test. Do not apply pixel production skills to references or tests, even if they look like pixel art.
 
-# Viewing images
+# Editing images
 
-- From the project root, run `mise run view "<image path>"`. This uses the OS default viewer unless the machine overrides the `view` task in `mise.local.toml`.
+- Only when the user wants to edit an image themselves, run `mise run edit "<image path>"` from the project root. It opens this computer's image editor, set as `imageEditor` in `~/.pi/agent/local-apps.json`. If it is not set, ask the user.

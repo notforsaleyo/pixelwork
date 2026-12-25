@@ -1,4 +1,10 @@
-[tasks.view]
+[tasks.edit]
 usage = 'arg "<image>"'
-run_windows = 'start "" "%usage_image%"'
-run = 'if [ "$(uname)" = Darwin ]; then open "$usage_image"; else xdg-open "$usage_image"; fi'
+shell = "pwsh -Command"
+run = '''
+$ErrorActionPreference = 'Stop'
+$image = (Resolve-Path -LiteralPath $env:usage_image).Path
+$command = @((Get-Content ~/.pi/agent/local-apps.json -Raw | ConvertFrom-Json).imageEditor)
+if (-not $command[0]) { throw 'imageEditor is not set in ~/.pi/agent/local-apps.json' }
+Start-Process $command[0] -ArgumentList (@($command | Select-Object -Skip 1) + "`"$image`"")
+'''
